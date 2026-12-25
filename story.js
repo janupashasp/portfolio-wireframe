@@ -43,7 +43,7 @@ function close(){
   if(d)history.go(-d);
   else{history.replaceState(null,'','#projects');render();go('projects')}
 }
-function go(id){$('#'+id).scrollIntoView()}
+function go(id){id==='cover'?scrollTo(0,0):$('#'+id).scrollIntoView()}
 addEventListener('popstate',render);
 dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
 $('#close').onclick=close;
@@ -52,7 +52,7 @@ document.addEventListener('click',async e=>{
   if('copy' in el.dataset){try{await navigator.clipboard.writeText(MAIL);el.textContent='Copied'}catch{el.textContent=MAIL}return}
   e.preventDefault();
   if(el.dataset.open)return open(el.dataset.open);
-  const id=el.dataset.go, jump=()=>{go(id);history.replaceState(null,'',id==='cover'?location.pathname:'#'+id)};
+  const id=el.dataset.go, jump=()=>{if(id==='map'&&el.closest('.doors')&&window.openBook)openBook();else go(id);history.replaceState(null,'',id==='cover'?location.pathname:'#'+id)};
   if(id==='cover')sessionStorage.removeItem('seen');else sessionStorage.setItem('seen',1);
   if(dlg.open){const d=history.state?.d;if(d){addEventListener('popstate',()=>setTimeout(jump),{once:true});history.go(-d)}else{history.replaceState(null,'','#'+id);render();jump()}}else jump();
 });
