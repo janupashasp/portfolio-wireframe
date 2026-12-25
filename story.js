@@ -1,0 +1,62 @@
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],D=DATA,MAIL='janupashashandyputra@gmail.com';
+const A='assets/',pic=(n,alt='',cls='')=>`<img class="${cls}" src="${A+n}.webp" alt="${alt}" loading="lazy" decoding="async">`;
+const row=(o,title,sub,thumb)=>`<button class="row" ${o}>${thumb?pic(thumb):'<span class="soon">soon</span>'}<span><b>${title}</b><small>${sub}</small></span></button>`;
+const STATUS={malpres:'Live',joints:'Live',oti:'Live',wallawe:'Live',omahfe:'Done',porto:'Done',shop:'In progress'},BIG=['malpres','joints','oti','wallawe'];
+const project=p=>row(`data-open="project/${p.id}"`,p.title,`${p.role} · ${STATUS[p.id]}`,p.img);
+const card=p=>`<button class="card" data-open="project/${p.id}">${pic(p.img)}<b>${p.title}</b><small>${p.role} · ${STATUS[p.id]}</small></button>`;
+const reach=`<a class="btn main" href="mailto:${MAIL}">Email me</a><button class="btn" data-copy>Copy email</button><a class="btn" href="https://github.com/janupashasp" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://instagram.com/janupashasp" target="_blank" rel="noopener">Instagram</a>`;
+const stop=(j,full)=>`<div class="stop">${full===true&&j.logo?pic(j.logo,'','logo'):''}<div class="when">${j.when}</div><h3>${j.org}</h3><p>${j.role}</p>${j.points.length?`<ul>${j.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${full===true&&j.photos?`<div class="snaps">${j.photos.map(n=>pic(n,j.org+' activity')).join('')}</div>`:''}</div>`;
+$('#isles').innerHTML=[['projects','Work','The workshop','workshop'],['journey','Experience','The castle','castle'],['education','Education','The school','school'],['trophies','Awards','The tower','tower'],['contact','Contact','The village below','land']].map(([k,t,sub,art])=>`<a class="isle ${art}" href="#${k}" data-go="${k}">${pic(art)}<span class="sign"><b>${t}</b><small>${sub}</small></span></a>`).join('');
+$('#list').innerHTML=D.projects.filter(p=>BIG.includes(p.id)).map(card).join('');
+$('#small').innerHTML=D.projects.filter(p=>!BIG.includes(p.id)).map(project).join('');
+const roles=D.journey.filter(j=>j.points.length),school=D.journey.filter(j=>!j.points.length),now=roles.filter(j=>j.when.endsWith('now')),before=roles.filter(j=>!j.when.endsWith('now'));
+$('#nowT').textContent=`Now (${now.length})`;$('#now').innerHTML=now.map(j=>stop(j,true)).join('');
+$('#beforeT').textContent=`Before (${before.length})`;$('#before').innerHTML=before.map(j=>stop(j,true)).join('');
+$('#years').innerHTML=[2022,2023,2024,2025,2026].map(y=>{const n=roles.filter(j=>+j.when.match(/\d{4}/)[0]===y).length;return `<div>${n}<i style="height:${n*26}px"></i>${y}</div>`}).join('');
+$('#edu').innerHTML=school.map(stop).join('');
+$('#nums').innerHTML=[[D.medals.length,'awards'],[D.projects.length,'web projects'],[roles.length,'roles since 2022'],[now.length,'active organisations'],['3,000','votes on Malpres 2026']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+$('#tools').innerHTML=['HTML','CSS','JavaScript','TypeScript','React','Next.js','Tailwind','C++','Java','Figma','GitHub','Spreadsheets'].map(t=>`<li>${t}</li>`).join('');
+$('#medals').innerHTML=D.medals.map((m,i)=>row(`data-open="trophy/${i}"`,m.name,`${m.rank}, ${m.year}`,m.img)).join('');
+$('#reach').innerHTML=reach;
+
+/* one dialog, driven by history so the phone's Back button closes it */
+const dlg=$('#dlg');
+function view(v){
+  const [kind,id]=v.split('/');
+  if(kind==='quick')return `<h2>Quick view</h2><p><b>Janu Pasha</b>, front-end developer, Computer Science at UGM.</p><h3>Top projects</h3><div class="stack">${D.projects.slice(0,3).map(project).join('')}</div><button class="btn" data-go="projects">All projects</button><button class="btn" data-open="cv">CV</button><h3>Contact</h3><div class="stack">${reach}</div>`;
+  if(kind==='cv')return `<h2>CV</h2><p><b>Janu Pasha Shandy Putra</b>, Yogyakarta</p>${D.journey.map(stop).join('')}<h3>Achievements</h3><ul>${D.medals.map(m=>`<li>${m.rank}, ${m.name} (${m.year})</li>`).join('')}</ul><div class="stack">${reach}</div>`;
+  if(kind==='project'){const i=D.projects.findIndex(q=>q.id===id),p=D.projects[i];if(!p)return;const next=D.projects[(i+1)%D.projects.length],todo=(t,q)=>`<h3>${t}</h3>`+(p.story?.[t]?`<p>${p.story[t]}</p>`:`<p class="todo">Needs your input: ${q}</p>`);
+    return `<h2>${p.title}</h2><p><b>${p.role} · ${p.year} · ${STATUS[p.id]}</b></p>${p.img?pic(p.img,p.title+' website','shot'):'<p class="todo">Screenshots coming soon.</p>'}<h3>In short</h3><p>${p.text}</p>${p.url?`<a class="btn main" href="${p.url}" target="_blank" rel="noopener">${p.url.includes('github')?'View code':'Visit website'}</a>`:''}${todo('The problem','what did this site need to solve?')}${todo('What I did','which pages or features did you build, and why that way?')}${todo('Result','what happened after it shipped?')}${todo('What I learned','one or two sentences.')}<button class="btn" data-open="project/${next.id}">Next: ${next.title}</button>`;}
+  if(kind==='trophy'){const m=D.medals[id];return m&&`<h2>${m.name}</h2>${pic(m.img,m.name+' certificate','shot')}<p><b>${m.rank}, ${m.year}</b></p><p>${m.text}</p>`;}
+}
+function render(){
+  const v=history.state?.v, h=v&&view(v);
+  if(h){$('#body').innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}else if(dlg.open)dlg.close();
+}
+const open=v=>{history.pushState({v,d:(history.state?.d||0)+1},'','#'+v);render()};
+// close every layer at once; a shared link has nothing behind it, so land on the section instead
+function close(){
+  const d=history.state?.d;
+  if(d)history.go(-d);
+  else{history.replaceState(null,'','#projects');render();go('projects')}
+}
+function go(id){$('#'+id).scrollIntoView()}
+addEventListener('popstate',render);
+dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+$('#close').onclick=close;
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-open],[data-go],[data-copy]');if(!el)return;
+  if('copy' in el.dataset){try{await navigator.clipboard.writeText(MAIL);el.textContent='Copied'}catch{el.textContent=MAIL}return}
+  e.preventDefault();
+  if(el.dataset.open)return open(el.dataset.open);
+  const id=el.dataset.go, jump=()=>{go(id);history.replaceState(null,'',id==='cover'?location.pathname:'#'+id)};
+  if(id==='cover')sessionStorage.removeItem('seen');else sessionStorage.setItem('seen',1);
+  if(dlg.open){const d=history.state?.d;if(d){addEventListener('popstate',()=>setTimeout(jump),{once:true});history.go(-d)}else{history.replaceState(null,'','#'+id);render();jump()}}else jump();
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))}),{rootMargin:'-45% 0px -50%'});
+$$('section').forEach(s=>io.observe(s));
+new IntersectionObserver(([e])=>$('nav').classList.toggle('hide',e.intersectionRatio>.5),{threshold:[0,.5,.6]}).observe($('#cover'));
+/* shared links open straight away; a second visit skips the cover */
+const h=location.hash.slice(1);
+if(view(h)){history.replaceState({v:h,d:0},'');render()}
+else if(!h&&sessionStorage.getItem('seen'))go('map');

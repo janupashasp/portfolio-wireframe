@@ -31,13 +31,13 @@ window.DATA = {
     { year: '2019', rank: '3rd Place', name: 'Bebras Challenge', text: 'Computational thinking, junior category.', img: 'a3' }
   ],
   journey: [
-    { when: '2026 to now', org: 'OMAHTI UGM', role: 'Project Manager and Front End staff', logo: 'l-omahti', photos: ['m-omahti1', 'm-omahti2'],
+    { when: '2026 to now', org: 'OMAHTI UGM', role: 'Project Manager and Front End staff', logo: 'l-omahti',
       points: ['Track project timelines and record team progress.', 'Build responsive, friendly web interfaces with the team.', 'Intensive front end training in HTML, CSS and JavaScript.'] },
-    { when: '2026 to now', org: 'HIPMI PT UGM', role: 'Organisation, Cadre and Membership staff', logo: 'l-hipmi', photos: ['m-hipmi1', 'm-hipmi2'],
+    { when: '2026 to now', org: 'HIPMI PT UGM', role: 'Organisation, Cadre and Membership staff', logo: 'l-hipmi',
       points: ['Manage the membership and committee database.', 'Support bonding programmes and the annual work meeting.'] },
-    { when: '2026 to now', org: 'BEM KM FMIPA UGM', role: 'Public Relations staff', logo: 'l-bem', photos: ['m-bem1', 'm-bem2'],
+    { when: '2026 to now', org: 'BEM KM FMIPA UGM', role: 'Public Relations staff', logo: 'l-bem',
       points: ['Handle internal and external communication.', 'Welcome comparative study delegations and keep partner relations.'] },
-    { when: 'Sep to Nov 2025', org: 'Malam Apresiasi FMIPA', role: 'Event Division staff', photos: ['m-malam1', 'm-malam2'],
+    { when: 'Sep to Nov 2025', org: 'Malam Apresiasi FMIPA', role: 'Event Division staff',
       points: ['Coordinated technical needs with tenants.', 'Kept the rundown on time as timekeeper.'] },
     { when: '2025 to now', org: 'Universitas Gadjah Mada', role: 'Computer Science student', points: [] },
     { when: 'Apr to Aug 2024', org: 'SMA Negeri 3 Yogyakarta Orientation', role: 'Class Coordinator and Co-Facilitator', points: ['Led the class facilitator team.'] },
