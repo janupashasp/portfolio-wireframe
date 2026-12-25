@@ -1,6 +1,6 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--paper:#fbf6e9;--ink:#202530;--soft:#545a66;--acc:#2f6b4f;--sky:#9dc0da;--head:"Arial Black","Avenir Next",sans-serif}
-body{font:16px/1.55 "Avenir Next",system-ui,sans-serif;color:var(--ink);background:var(--sky);padding-bottom:calc(64px + env(safe-area-inset-bottom));overflow-x:hidden}
+body{font:16px/1.55 "Avenir Next",system-ui,sans-serif;color:var(--ink);background:#2c3a63;padding-bottom:calc(64px + env(safe-area-inset-bottom));overflow-x:hidden}
 img{max-width:100%;display:block}
 h2,h3,b{line-height:1.2}h2{font:900 26px/1.15 var(--head)}h3{font-size:19px;margin:22px 0 10px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -8,6 +8,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .btn.main{background:var(--acc);color:#fff;box-shadow:0 6px 14px #0004}
 .stack{display:grid;gap:12px}
 section{position:relative;max-width:980px;margin:0 auto;padding:56px 18px 40px;scroll-margin-top:52px}
+/* one colour per scene, moving from morning to night */
+#map{--bg:#9dc0da}#projects{--bg:#e9b77d}#journey{--bg:#a3bf94}#education{--bg:#c2b2d9}#trophies{--bg:#d98f86}#toolkit{--bg:#6fa3a8}#contact{--bg:#2c3a63}
+main section::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--bg)}
 /* torn cloud strip between scenes */
 section+section::before{content:"";position:absolute;top:-22px;left:50%;width:100vw;height:52px;transform:translateX(-50%);background:url(assets/cloud1.webp) center/100% 100% no-repeat;pointer-events:none}
 section:nth-of-type(odd)::before{background-image:url(assets/cloud3.webp)!important}
@@ -53,10 +56,16 @@ h1{display:grid;justify-items:center;gap:1.4cqw}h1 span{display:flex;gap:1cqw}
 /* experience and education */
 .years{display:flex;align-items:flex-end;gap:8px;background:var(--paper);padding:14px 12px 10px;box-shadow:0 6px 12px #0002;text-align:center;font-size:13px}
 .years div{flex:1}.years i{display:block;background:var(--acc);border-radius:3px 3px 0 0;margin-top:2px}
-.stop{background:var(--paper);padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 12px #0002}
-.stop h3{margin:2px 0}.when{font-size:14px;color:var(--acc);font-weight:700}
-.stop ul{margin:8px 0 0 20px}
-.logo{float:right;width:46px;height:46px;object-fit:contain;margin-left:10px}
+.xp{position:relative;display:grid;grid-template-columns:48px 1fr;gap:12px;background:var(--paper);padding:16px 14px;box-shadow:0 6px 12px #0002}
+.xp+.xp{margin-top:14px}
+.xp+.xp::before{content:"";position:absolute;left:37px;top:-14px;height:14px;border-left:3px solid var(--ink)}
+.xp>div{min-width:0}
+.mark{width:48px;height:48px;object-fit:contain;background:#fff;box-shadow:0 0 0 2px var(--ink)}
+span.mark{display:grid;place-items:center;font:900 14px var(--head)}
+.xp h4{font-size:18px;line-height:1.25}.org{font-weight:600}.when{font-size:14px;color:var(--soft)}
+.xp ul{margin:8px 0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#dfeadf}
+#journey h3{display:inline-block;background:var(--paper);padding:4px 12px;margin-top:24px}
 .snaps{display:flex;gap:10px;margin-top:14px}
 .snaps img{width:calc(50% - 5px);aspect-ratio:4/3;object-fit:cover;background:#fff;padding:5px 5px 16px;box-shadow:0 5px 12px #0004;transform:rotate(-2deg)}
 .snaps img+img{transform:rotate(2.5deg)}
@@ -101,10 +110,12 @@ dialog::backdrop{background:#000a}
  .sign{flex:none;width:80%;margin-top:-16px;position:relative;text-align:center}
  #list{grid-template-columns:1fr 1fr}
  #small,#medals{grid-template-columns:1fr 1fr}
- #now{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+ #journey>*,#edu{max-width:720px;margin-left:auto;margin-right:auto}
+ #journey h3{display:table}
  .nums{grid-template-columns:repeat(5,1fr)}#nums div:last-child:nth-child(odd){grid-column:auto}
  .letter{margin:-60px auto 0}
  .head img{width:120px}
  dialog{height:auto;max-height:90vh;margin:auto}
  .close{position:sticky;bottom:12px;display:flex;margin:0 20px 12px;width:calc(100% - 40px)}#body{padding-bottom:20px}
 }
+.snaps{max-width:460px}

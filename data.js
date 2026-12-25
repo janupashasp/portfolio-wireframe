@@ -1,4 +1,3 @@
-// Facts come from CV_Janu.pdf, the older portfolio (PortoJanuPasha) and Janu's own answers.
 window.DATA = {
   projects: [
     { id: 'malpres', title: 'Malpres 2026', role: 'Front End, Tech Lead', year: '2026', img: 'p-malpres', url: 'https://www.malpres.com/',
@@ -31,18 +30,18 @@ window.DATA = {
     { year: '2019', rank: '3rd Place', name: 'Bebras Challenge', text: 'Computational thinking, junior category.', img: 'a3' }
   ],
   journey: [
-    { when: '2026 to now', org: 'OMAHTI UGM', role: 'Project Manager and Front End staff', logo: 'l-omahti',
+    { when: '2026 to now', org: 'OMAHTI UGM', short: 'OT', tags: ['Project management','Front end'], role: 'Project Manager and Front End staff', logo: 'l-omahti',
       points: ['Track project timelines and record team progress.', 'Build responsive, friendly web interfaces with the team.', 'Intensive front end training in HTML, CSS and JavaScript.'] },
-    { when: '2026 to now', org: 'HIPMI PT UGM', role: 'Organisation, Cadre and Membership staff', logo: 'l-hipmi',
+    { when: '2026 to now', org: 'HIPMI PT UGM', short: 'HP', tags: ['Membership','Database'], role: 'Organisation, Cadre and Membership staff', logo: 'l-hipmi',
       points: ['Manage the membership and committee database.', 'Support bonding programmes and the annual work meeting.'] },
-    { when: '2026 to now', org: 'BEM KM FMIPA UGM', role: 'Public Relations staff', logo: 'l-bem',
+    { when: '2026 to now', org: 'BEM KM FMIPA UGM', short: 'BEM', tags: ['Public relations','Communication'], role: 'Public Relations staff', logo: 'l-bem',
       points: ['Handle internal and external communication.', 'Welcome comparative study delegations and keep partner relations.'] },
-    { when: 'Sep to Nov 2025', org: 'Malam Apresiasi FMIPA', role: 'Event Division staff',
+    { when: 'Sep to Nov 2025', org: 'Malam Apresiasi FMIPA', short: 'MA', tags: ['Event operations','Timekeeping'], role: 'Event Division staff',
       points: ['Coordinated technical needs with tenants.', 'Kept the rundown on time as timekeeper.'] },
-    { when: '2025 to now', org: 'Universitas Gadjah Mada', role: 'Computer Science student', points: [] },
-    { when: 'Apr to Aug 2024', org: 'SMA Negeri 3 Yogyakarta Orientation', role: 'Class Coordinator and Co-Facilitator', points: ['Led the class facilitator team.'] },
-    { when: 'Nov 2023 to Mar 2024', org: 'Padmanaba Social Week 2024', role: 'Try-Out Co-Facilitator', points: ['Guided participants and kept sessions orderly.'] },
-    { when: 'Nov 2022 to Mar 2023', org: 'Padmanaba Social Week 2023', role: 'Sponsorship Coordinator', points: ['Negotiated and looked after sponsor partnerships.'] },
-    { when: '2022 to 2025', org: 'SMA Negeri 3 Yogyakarta', role: 'Science (MIPA) student', points: [] }
+    { when: '2025 to now', org: 'Universitas Gadjah Mada', short: 'UGM', role: 'Computer Science student', points: [] },
+    { when: 'Apr to Aug 2024', org: 'SMA Negeri 3 Yogyakarta Orientation', short: 'S3', tags: ['Leadership','Facilitation'], role: 'Class Coordinator and Co-Facilitator', points: ['Led the class facilitator team.'] },
+    { when: 'Nov 2023 to Mar 2024', org: 'Padmanaba Social Week 2024', short: 'PSW', tags: ['Facilitation'], role: 'Try-Out Co-Facilitator', points: ['Guided participants and kept sessions orderly.'] },
+    { when: 'Nov 2022 to Mar 2023', org: 'Padmanaba Social Week 2023', short: 'PSW', tags: ['Sponsorship','Negotiation'], role: 'Sponsorship Coordinator', points: ['Negotiated and looked after sponsor partnerships.'] },
+    { when: '2022 to 2025', org: 'SMA Negeri 3 Yogyakarta', short: 'S3', role: 'Science (MIPA) student', points: [] }
   ]
 };
