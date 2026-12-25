@@ -8,8 +8,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .btn.main{background:var(--acc);color:#fff;box-shadow:0 6px 14px #0004}
 .stack{display:grid;gap:12px}
 section{position:relative;max-width:980px;margin:0 auto;padding:56px 18px 40px;scroll-margin-top:52px}
-/* one colour per scene, moving from morning to night */
-#map{--bg:#9dc0da}#projects{--bg:#e9b77d}#journey{--bg:#a3bf94}#education{--bg:#c2b2d9}#trophies{--bg:#d98f86}#toolkit{--bg:#6fa3a8}#contact{--bg:#2c3a63}
+/* one colour per scene, moving from afternoon to night */
+#projects{--bg:#e9b77d}#journey{--bg:#a3bf94}#education{--bg:#c2b2d9}#trophies{--bg:#d98f86}#toolkit{--bg:#6fa3a8}#contact{--bg:#2c3a63}
 main section::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--bg)}
 /* torn cloud strip between scenes */
 section+section::before{content:"";position:absolute;top:-22px;left:50%;width:100vw;height:52px;transform:translateX(-50%);background:url(assets/cloud1.webp) center/100% 100% no-repeat;pointer-events:none}
@@ -20,44 +20,43 @@ section:nth-of-type(odd)::before{background-image:url(assets/cloud3.webp)!import
 .head h2{background:var(--paper);padding:10px 16px;box-shadow:0 8px 16px #0003;transform:rotate(-1.5deg)}
 .head p{background:var(--paper);padding:4px 12px;font-size:14px}
 /* cover: a storybook lying on a desk */
-.cover{max-width:none;min-height:0;height:max(100svh,580px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 20px;background:#6b4527 url(assets/desk-tall.webp) center/cover}
+.cover{max-width:none;min-height:0;height:max(100svh,580px);display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 20px;background:#6b4527 url(assets/desk-empty-tall.webp) center/cover}
 .shelf{flex:1;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
-.book{width:min(100cqw,calc(100cqh * 679 / 1090),440px);aspect-ratio:679/1090;position:relative;container-type:inline-size;perspective:1700px}
+.book{width:min(100cqw,calc(100cqh * 679 / 1090),440px);aspect-ratio:679/1090;position:relative;container-type:inline-size}
 /* the same picture twice: the whole book behind, and only its front board as the hinged lid */
 .base,.front::before{content:"";position:absolute;inset:0;background:url(assets/cover-book.webp) center/100% 100%}
 .base{filter:drop-shadow(10px 16px 14px #0009)}
 .front::before{clip-path:inset(0 5.6% 16.8% 6%)}
 .sheet{position:absolute;inset:1.2% 6.6% 17.6% 7.5%;background:linear-gradient(90deg,#b99f73,#efe2c4 9%,#f7eedb 40%,#efe2c4)}
 .plate{position:absolute;inset:3.4% 10% 19.6% 12.5%}
-.world{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#9dc0da;transform-origin:0 0}
+.world{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#e9b77d;transform-origin:0 0}
 .world img{position:absolute;left:50%;top:50%;max-width:none}
 .lid,.front,.inner{position:absolute;inset:0}
-.lid{transform-origin:6.5% 50%;transform-style:preserve-3d}
-.front,.inner{-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.inner{inset:0 5.6% 16.8% 6%;transform:rotateY(180deg);background:linear-gradient(90deg,#e6d6b3,#f3e8cf 60%,#b99f73);border:1.6cqw solid #1f4350}
+.lid{transform-origin:6.5% 50%}
+.inner{inset:0 5.6% 16.8% 6%;visibility:hidden;background:linear-gradient(90deg,#b99f73,#f3e8cf 40%,#e6d6b3);border:1.6cqw solid #1f4350}
 /* pinned while the book opens; without motion the cover is an ordinary screen */
 .anim .intro{height:calc(max(100svh,580px) + 110svh)}
 .anim .cover{position:sticky;top:0;overflow:clip}
+.anim .sheet,.anim .plate{visibility:hidden}
 .anim .book,.anim .lid,.anim .world,.anim .world img{will-change:transform}
 .face{position:absolute;inset:8% 12% 20% 14%;display:flex;flex-direction:column;align-items:center;gap:2.5cqw}
 .face .art{flex:1;min-height:0;width:100%;object-fit:contain}
 .face p{background:var(--paper);padding:1.6cqw 3.5cqw;font-size:max(11px,4cqw);line-height:1.35;text-align:center;box-shadow:0 4px 8px #0006}
-.doors{display:grid;gap:10px;width:100%;max-width:400px}
+.side{display:grid;gap:12px;width:100%;max-width:420px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:10px}.doors .main{grid-column:1/-1}
+/* blank map with a paper label for each section */
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;padding:26px 24px 20px 30px;background:url(assets/map-paper.webp) center/100% 100%;filter:drop-shadow(4px 8px 7px #0007)}
+.place{position:relative;display:grid;place-items:center;min-height:44px;padding:6px 8px 6px 26px;background:var(--paper);color:inherit;text-decoration:none;box-shadow:0 4px 8px #0004;transform:rotate(var(--t,-1.5deg));transition:translate .2s ease-out}
+.place:nth-child(even){--t:1.6deg}.place:last-child{grid-column:1/-1;width:calc(50% - 9px);margin:auto}
+.place b{font:900 14px/1.1 var(--head)}
+.place img{position:absolute;left:-14px;top:-16px;width:40px;height:52px;object-fit:contain}
+.place.land img{width:46px;height:38px;object-fit:cover;top:-10px;border:2px solid #fff}
+.place:hover{translate:0 -4px}
 .note{background:var(--paper);padding:8px 12px;font-size:14px;line-height:1.4;text-align:center;box-shadow:0 6px 12px #0005}
-@media(max-height:720px){.note{display:none}}
+@media(max-height:820px){.note{display:none}}
 h1{display:grid;justify-items:center;gap:1.4cqw}h1 span{display:flex;gap:1cqw}
 .l{display:grid;place-items:center;width:12cqw;height:14.5cqw;font:900 9cqw/1 var(--head);font-style:normal;color:#fff;border:max(2px,.8cqw) solid var(--paper);transform:rotate(var(--r));box-shadow:0 4px 7px #0007}
 .k1{background:#c9452a}.k2{background:#14213d}.k3{background:#f0b237;color:#14213d}.k4{background:#2f6b4f}
-/* map: islands going down, left then right */
-.head.map{display:block;text-align:center}.head.map h2{display:inline-block;margin-bottom:8px}.head.map p{display:table;margin:0 auto}
-#isles{display:grid;gap:8px}
-.isle{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
-.isle:nth-child(even){flex-direction:row-reverse}
-.isle img{width:46%;max-height:190px;object-fit:contain;filter:drop-shadow(0 12px 10px #0004)}
-.isle.land img{width:56%;border-radius:4px}
-.sign{flex:1;background:var(--paper);padding:12px 14px;box-shadow:0 8px 16px #0003;transform:rotate(1.5deg)}
-.isle:nth-child(even) .sign{transform:rotate(-1.5deg)}
-.sign b{display:block;font:900 20px var(--head)}.sign small{color:var(--soft);font-size:14px}
 /* work */
 #list{display:grid;gap:20px}
 .work{display:flex;flex-direction:column;background:#fff;padding:10px;box-shadow:0 10px 20px #0003;cursor:pointer}
@@ -125,15 +124,11 @@ dialog::backdrop{background:#000a}
  nav{top:0;bottom:auto;justify-content:center;box-shadow:0 3px 12px #0003}nav a,nav button{flex:0 0 auto;padding:0 22px;min-height:52px}
  section{padding-left:40px;padding-right:40px}
  .intro{margin-top:-52px}.anim .intro{height:calc(max(100svh,600px) + 110svh)}
- .cover{scroll-margin-top:0;height:max(100svh,600px);min-height:0;flex-direction:row;justify-content:center;gap:48px;background-image:url(assets/desk-wide.webp)}
- .shelf{flex:0 1 520px;height:min(100%,760px)}.doors{max-width:320px}
- #isles{grid-template-columns:repeat(6,1fr);gap:72px 16px}
- .isle,.isle:nth-child(even){grid-column:span 2;flex-direction:column}
- .isle:nth-child(4){grid-column:2/span 2}
- .isle:nth-child(2){translate:0 46px}
- .isle img,.isle.land img{width:auto;max-width:100%;height:230px;max-height:none}
- .isle.land img{object-fit:cover;width:100%}
- .sign{flex:none;width:80%;margin-top:-16px;position:relative;text-align:center}
+ .cover{scroll-margin-top:0;height:max(100svh,600px);min-height:0;flex-direction:row;justify-content:center;gap:48px;background-image:url(assets/desk-empty.webp)}
+ .shelf{flex:0 1 520px;height:min(100%,760px)}.side{flex:0 1 500px;max-width:500px;gap:18px}
+ .chart{aspect-ratio:4/3;gap:14px 34px;padding:64px 54px 44px 66px;align-content:space-evenly}
+ .place{min-height:64px;padding:10px 12px 10px 38px}.place b{font-size:19px}.place img{width:66px;height:84px;left:-28px;top:-34px}.place.land img{width:74px;height:58px;top:-20px}
+ .doors{grid-template-columns:1.7fr 1.2fr .8fr}.doors .main{grid-column:auto}
  #list{grid-template-columns:repeat(3,1fr)}
  .feat{grid-column:1/-1;flex-direction:row;gap:14px}.feat img{width:44%;aspect-ratio:auto}
  .head .all{margin-left:auto}
@@ -149,4 +144,6 @@ dialog::backdrop{background:#000a}
 .work h3{margin:0}
 .foot .btn{white-space:nowrap;padding:10px 12px}
 .files{margin:auto 0}
-#map h2:focus{outline:0}
+#projects h2:focus{outline:0}
+.doors .btn,.face p{white-space:nowrap}
+@media(max-width:380px){.head h2{font-size:21px;padding:10px 12px}}

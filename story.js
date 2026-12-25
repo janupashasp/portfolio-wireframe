@@ -11,7 +11,7 @@ const reach=`<a class="btn main" href="mailto:${MAIL}">Email me</a><button class
 const xp=(j,full)=>{const school=!j.points.length,title=school?j.org:j.role,sub=school?j.role:j.org,
   mark=j.logo?pic(j.logo,'','mark'):`<span class="mark" aria-hidden="true">${j.short}</span>`;
   return `<article class="xp">${mark}<div><h4>${title}</h4><p class="org">${sub}</p><p class="when">${j.when} · Yogyakarta</p>${j.points.length?`<ul>${j.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${j.tags?`<p class="tags">${j.tags.map(t=>`<span>${t}</span>`).join('')}</p>`:''}${full===true&&j.photos?`<div class="snaps">${j.photos.map(n=>pic(n,j.org+' activity')).join('')}</div>`:''}</div></article>`};
-$('#isles').innerHTML=[['projects','Work','The workshop','workshop'],['journey','Experience','The castle','castle'],['education','Education','The school','school'],['trophies','Awards','The tower','tower'],['contact','Contact','The village below','land']].map(([k,t,sub,art])=>`<a class="isle ${art}" href="#${k}" data-go="${k}">${pic(art)}<span class="sign"><b>${t}</b><small>${sub}</small></span></a>`).join('');
+$('#places').innerHTML=[['projects','Work','workshop'],['journey','Experience','castle'],['education','Education','school'],['trophies','Awards','tower'],['contact','Contact','land']].map(([k,t,art])=>`<a class="place ${art}" href="#${k}" data-go="${k}">${pic(art).replace(' loading="lazy"','')}<b>${t}</b></a>`).join('');
 $('#list').innerHTML=D.projects.slice(0,3).map((p,i)=>work(p,!i)).join('')+folder(D.projects.slice(3));
 const roles=D.journey.filter(j=>j.points.length),school=D.journey.filter(j=>!j.points.length);
 $('#roles').innerHTML=roles.map(j=>xp(j,true)).join('');
@@ -52,7 +52,7 @@ document.addEventListener('click',async e=>{
   if('copy' in el.dataset){try{await navigator.clipboard.writeText(MAIL);el.textContent='Copied'}catch{el.textContent=MAIL}return}
   e.preventDefault();
   if(el.dataset.open)return open(el.dataset.open);
-  const id=el.dataset.go, jump=()=>{if(id==='map'&&el.closest('.doors')&&window.openBook)openBook();else go(id);history.replaceState(null,'',id==='cover'?location.pathname:'#'+id)};
+  const id=el.dataset.go, jump=()=>{if(id==='projects'&&el.closest('.cover')&&window.openBook)openBook();else go(id);history.replaceState(null,'',id==='cover'?location.pathname:'#'+id)};
   if(id==='cover')sessionStorage.removeItem('seen');else sessionStorage.setItem('seen',1);
   if(dlg.open){const d=history.state?.d;if(d){addEventListener('popstate',()=>setTimeout(jump),{once:true});history.go(-d)}else{history.replaceState(null,'','#'+id);render();jump()}}else jump();
 });
@@ -62,4 +62,4 @@ new IntersectionObserver(([e])=>$('nav').classList.toggle('hide',e.intersectionR
 /* shared links open straight away; a second visit skips the cover */
 const h=location.hash.slice(1);
 if(view(h)){history.replaceState({v:h,d:0},'');render()}
-else if(!h&&sessionStorage.getItem('seen'))go('map');
+else if(!h&&sessionStorage.getItem('seen'))go('projects');

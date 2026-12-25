@@ -1,28 +1,27 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Janu Pasha, front-end developer</title>
+<link rel="preload" as="image" href="assets/cover-book.webp">
 <link rel="stylesheet" href="style.css">
 <div class="intro">
 <section class="cover" id="cover">
  <div class="shelf"><div class="book">
   <div class="base"></div><div class="sheet"></div>
-  <div class="plate" aria-hidden="true"><div class="world"><img class="c1" src="assets/cloud1.webp" alt=""><img class="keep" src="assets/castle.webp" alt=""><img class="c2" src="assets/cloud2.webp" alt=""><img class="c3" src="assets/cloud3.webp" alt=""></div></div>
+  <div class="plate" aria-hidden="true"><div class="world"><img class="c1" src="assets/cloud1.webp" alt=""><img class="keep" src="assets/workshop.webp" alt=""><img class="c2" src="assets/cloud2.webp" alt=""><img class="c3" src="assets/cloud3.webp" alt=""></div></div>
   <div class="lid"><div class="inner"></div><div class="front"><div class="face">
    <img class="art" src="assets/castle.webp" alt="">
    <h1 aria-label="Janu Pasha"><span aria-hidden="true"><i class="l k1" style="--r:-4deg">J</i><i class="l k2" style="--r:3deg">A</i><i class="l k3" style="--r:-2deg">N</i><i class="l k1" style="--r:4deg">U</i></span><span aria-hidden="true"><i class="l k2" style="--r:-4deg">P</i><i class="l k3" style="--r:3deg">A</i><i class="l k1" style="--r:-2deg">S</i><i class="l k4" style="--r:4deg">H</i><i class="l k2" style="--r:-3deg">A</i></span></h1>
    <p><b>Front-end developer</b><br>CS '25 @ UGM</p>
   </div></div></div>
  </div></div>
- <div class="doors">
+ <div class="side">
   <p class="note">I build responsive websites for student events and organisations in Yogyakarta.</p>
-  <a class="btn main" href="#map" data-go="map">Open the book</a>
-  <button class="btn" data-open="quick">Quick view: projects &amp; CV</button>
-  <button class="btn" data-open="cv">CV</button>
+  <div class="chart" id="places" role="navigation" aria-label="Places on the map"></div>
+  <div class="doors"><button class="btn main" data-go="projects">Open the book</button><button class="btn" data-open="quick">Quick view</button><button class="btn" data-open="cv">CV</button></div>
  </div>
 </section>
 </div>
 <main>
-<section id="map"><header class="head map"><h2>The city above the clouds</h2><p>Where do you want to go?</p></header><div id="isles"></div></section>
 <section id="projects"><header class="head"><img src="assets/workshop.webp" alt=""><h2>Selected work</h2><button class="btn all" data-open="all">View all projects →</button></header><div id="list"></div></section>
 <section id="journey"><header class="head"><img src="assets/castle.webp" alt=""><h2>Experience</h2><p>Based in Yogyakarta</p></header><div id="roles"></div></section>
 <section id="education"><header class="head"><img src="assets/school.webp" alt=""><h2>Education</h2></header><div id="edu"></div></section>
