@@ -1,17 +1,18 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],D=DATA,MAIL='janupashashandyputra@gmail.com';
 const A='assets/',pic=(n,alt='',cls='')=>`<img class="${cls}" src="${A+n}.webp" alt="${alt}" loading="lazy" decoding="async">`;
 const row=(o,title,sub,thumb)=>`<button class="row" ${o}>${thumb?pic(thumb):'<span class="soon">soon</span>'}<span><b>${title}</b><small>${sub}</small></span></button>`;
-const STATUS={malpres:'Live',joints:'Live',oti:'Live',wallawe:'Live',omahfe:'Done',porto:'Done',shop:'In progress'},BIG=['malpres','joints','oti','wallawe'];
+const STATUS={malpres:'Live',joints:'Live',oti:'Live',wallawe:'Live',omahfe:'Done',porto:'Done',shop:'In progress'};
 const project=p=>row(`data-open="project/${p.id}"`,p.title,`${p.role} · ${STATUS[p.id]}`,p.img);
-const card=p=>`<button class="card" data-open="project/${p.id}">${pic(p.img)}<b>${p.title}</b><small>${p.role} · ${STATUS[p.id]}</small></button>`;
+/* featured project, two cards, then the archive folder */
+const work=(p,big)=>`<article class="work${big?' feat':''}" data-open="project/${p.id}">${pic(p.img,p.title+' website')}<div>${big?'<p class="kicker">Featured project</p>':''}<h3>${p.title}</h3><p class="tags">${p.role.split(', ').map(t=>`<span>${t}</span>`).join('')}<span>${STATUS[p.id]}</span><em>${p.year}</em></p><p>${p.text}</p><div class="foot">${p.stat?`<p class="stat"><b>${p.stat[0]}</b>${p.stat[1]}</p>`:''}<button class="btn">View project →</button></div></div></article>`;
+const folder=rest=>`<button class="folder" data-open="all"><span class="kicker">More in the archive</span><span class="files">${rest.slice(0,2).map(p=>`<span><b>${p.title}</b><small>${p.role}</small></span>`).join('')}<span class="front"><b>Explore work</b><small>${D.projects.length} web projects ↗</small></span></span></button>`;
 const reach=`<a class="btn main" href="mailto:${MAIL}">Email me</a><button class="btn" data-copy>Copy email</button><a class="btn" href="https://github.com/janupashasp" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://instagram.com/janupashasp" target="_blank" rel="noopener">Instagram</a>`;
 /* LinkedIn-style entry: logo, role, organisation, period, what I did, skills */
 const xp=(j,full)=>{const school=!j.points.length,title=school?j.org:j.role,sub=school?j.role:j.org,
   mark=j.logo?pic(j.logo,'','mark'):`<span class="mark" aria-hidden="true">${j.short}</span>`;
   return `<article class="xp">${mark}<div><h4>${title}</h4><p class="org">${sub}</p><p class="when">${j.when} · Yogyakarta</p>${j.points.length?`<ul>${j.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${j.tags?`<p class="tags">${j.tags.map(t=>`<span>${t}</span>`).join('')}</p>`:''}${full===true&&j.photos?`<div class="snaps">${j.photos.map(n=>pic(n,j.org+' activity')).join('')}</div>`:''}</div></article>`};
 $('#isles').innerHTML=[['projects','Work','The workshop','workshop'],['journey','Experience','The castle','castle'],['education','Education','The school','school'],['trophies','Awards','The tower','tower'],['contact','Contact','The village below','land']].map(([k,t,sub,art])=>`<a class="isle ${art}" href="#${k}" data-go="${k}">${pic(art)}<span class="sign"><b>${t}</b><small>${sub}</small></span></a>`).join('');
-$('#list').innerHTML=D.projects.filter(p=>BIG.includes(p.id)).map(card).join('');
-$('#small').innerHTML=D.projects.filter(p=>!BIG.includes(p.id)).map(project).join('');
+$('#list').innerHTML=D.projects.slice(0,3).map((p,i)=>work(p,!i)).join('')+folder(D.projects.slice(3));
 const roles=D.journey.filter(j=>j.points.length),school=D.journey.filter(j=>!j.points.length);
 $('#roles').innerHTML=roles.map(j=>xp(j,true)).join('');
 $('#edu').innerHTML=school.map(j=>xp(j)).join('');
@@ -25,6 +26,7 @@ const dlg=$('#dlg');
 function view(v){
   const [kind,id]=v.split('/');
   if(kind==='quick')return `<h2>Quick view</h2><p><b>Janu Pasha</b>, front-end developer, Computer Science at UGM.</p><h3>Top projects</h3><div class="stack">${D.projects.slice(0,3).map(project).join('')}</div><button class="btn" data-go="projects">All projects</button><button class="btn" data-open="cv">CV</button><h3>Contact</h3><div class="stack">${reach}</div>`;
+  if(kind==='all')return `<h2>All projects</h2><div class="stack">${D.projects.map(project).join('')}</div>`;
   if(kind==='cv')return `<h2>CV</h2><p><b>Janu Pasha Shandy Putra</b>, Yogyakarta</p>${D.journey.map(j=>xp(j)).join('')}<h3>Achievements</h3><ul>${D.medals.map(m=>`<li>${m.rank}, ${m.name} (${m.year})</li>`).join('')}</ul><div class="stack">${reach}</div>`;
   if(kind==='project'){const i=D.projects.findIndex(q=>q.id===id),p=D.projects[i];if(!p)return;const next=D.projects[(i+1)%D.projects.length],todo=(t,q)=>`<h3>${t}</h3>`+(p.story?.[t]?`<p>${p.story[t]}</p>`:`<p class="todo">Needs your input: ${q}</p>`);
     return `<h2>${p.title}</h2><p><b>${p.role} · ${p.year} · ${STATUS[p.id]}</b></p>${p.img?pic(p.img,p.title+' website','shot'):'<p class="todo">Screenshots coming soon.</p>'}<h3>In short</h3><p>${p.text}</p>${p.url?`<a class="btn main" href="${p.url}" target="_blank" rel="noopener">${p.url.includes('github')?'View code':'Visit website'}</a>`:''}${todo('The problem','what did this site need to solve?')}${todo('What I did','which pages or features did you build, and why that way?')}${todo('Result','what happened after it shipped?')}${todo('What I learned','one or two sentences.')}<button class="btn" data-open="project/${next.id}">Next: ${next.title}</button>`;}

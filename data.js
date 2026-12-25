@@ -1,12 +1,12 @@
 window.DATA = {
   projects: [
-    { id: 'malpres', title: 'Malpres 2026', role: 'Front End, Tech Lead', year: '2026', img: 'p-malpres', url: 'https://www.malpres.com/',
+    { id: 'malpres', title: 'Malpres 2026', role: 'Front End, Tech Lead', year: '2026', img: 'p-malpres', url: 'https://www.malpres.com/', stat: ['3,000', 'votes collected'],
       text: 'Official website of Malam Apresiasi MIPA 2026, the yearly appreciation night of KM FMIPA UGM, with ticketing and voting.',
       story: { 'The problem': 'The appreciation night needed one official place where people could get event information and tickets, and cast their votes.',
         'What I did': 'As tech lead I split the work across the front end team, built the hero section, put everyone\u2019s parts together and handled the deployment.',
         'Result': 'The site collected 3,000 votes.',
         'What I learned': 'How to lead a team.' } },
-    { id: 'joints', title: 'JOINTS x INSPIRE 2026', role: 'Front End', year: '2026', img: 'p-joints', url: 'https://jointsxinspire.com/',
+    { id: 'joints', title: 'JOINTS x INSPIRE 2026', role: 'Front End', year: '2026', img: 'p-joints', url: 'https://jointsxinspire.com/', stat: ['10', 'competition branches'],
       text: 'Website for a competition with 10 IT and robotics branches, held by the Department of Computer Science and Electronics, UGM.' },
     { id: 'oti', title: 'OTI Academy 2026', role: 'Front End', year: '2026', img: 'p-oti', url: 'https://academy.omahti.web.id/',
       text: 'Website for an IT mini bootcamp by OmahTI, open to school students, university students and the public.' },
