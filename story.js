@@ -5,13 +5,15 @@ const STATUS={malpres:'Live',joints:'Live',oti:'Live',wallawe:'Live',omahfe:'Don
 const project=p=>row(`data-open="project/${p.id}"`,p.title,`${p.role} · ${STATUS[p.id]}`,p.img);
 /* featured project, two cards, then the archive folder */
 const work=(p,big)=>`<article class="work${big?' feat':''}" data-open="project/${p.id}">${pic(p.img,p.title+' website')}<div>${big?'<p class="kicker">Featured project</p>':''}<h3>${p.title}</h3><p class="tags">${p.role.split(', ').map(t=>`<span>${t}</span>`).join('')}<span>${STATUS[p.id]}</span><em>${p.year}</em></p><p>${p.text}</p><div class="foot">${p.stat?`<p class="stat"><b>${p.stat[0]}</b>${p.stat[1]}</p>`:''}<button class="btn">View project →</button></div></div></article>`;
-const folder=rest=>`<button class="folder" data-open="all"><span class="kicker">More in the archive</span><span class="files">${rest.slice(0,2).map(p=>`<span><b>${p.title}</b><small>${p.role}</small></span>`).join('')}<span class="front"><b>Explore work</b><small>${D.projects.length} web projects ↗</small></span></span></button>`;
+const folder=rest=>`<button class="folder" data-open="all"><span class="kicker">More in the archive</span><span class="files">${rest.slice(0,2).map(p=>`<span><b>${p.title}</b><small>${p.role}</small></span>`).join('')}<span class="pocket"><b>Explore work</b><small>${D.projects.length} web projects ↗</small></span></span></button>`;
 const reach=`<a class="btn main" href="mailto:${MAIL}">Email me</a><button class="btn" data-copy>Copy email</button><a class="btn" href="https://github.com/janupashasp" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://instagram.com/janupashasp" target="_blank" rel="noopener">Instagram</a>`;
 /* LinkedIn-style entry: logo, role, organisation, period, what I did, skills */
 const xp=(j,full)=>{const school=!j.points.length,title=school?j.org:j.role,sub=school?j.role:j.org,
   mark=j.logo?pic(j.logo,'','mark'):`<span class="mark" aria-hidden="true">${j.short}</span>`;
   return `<article class="xp">${mark}<div><h4>${title}</h4><p class="org">${sub}</p><p class="when">${j.when} · Yogyakarta</p>${j.points.length?`<ul>${j.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${j.tags?`<p class="tags">${j.tags.map(t=>`<span>${t}</span>`).join('')}</p>`:''}${full===true&&j.photos?`<div class="snaps">${j.photos.map(n=>pic(n,j.org+' activity')).join('')}</div>`:''}</div></article>`};
-$('#places').innerHTML=[['projects','Work','workshop'],['journey','Experience','castle'],['education','Education','school'],['trophies','Awards','tower'],['contact','Contact','land']].map(([k,t,art])=>`<a class="place ${art}" href="#${k}" data-go="${k}">${pic(art).replace(' loading="lazy"','')}<b>${t}</b></a>`).join('');
+const PLACES=[['projects','Work','workshop'],['journey','Experience','castle'],['education','Education','school'],['trophies','Awards','tower'],['contact','Contact','land']],spot=n=>pic(n).replace(' loading="lazy"','');
+$('#places').innerHTML='<span class="paper"></span>'+PLACES.map(([k,t,art])=>`<a class="place ${art}" href="#${k}" data-go="${k}">${spot(art)}<b>${t}</b></a>`).join('');
+$('#bar').innerHTML=PLACES.map(([k,t,art])=>`<a class="${art}" href="#${k}" data-go="${k}">${spot(art)}<b>${t}</b></a>`).join('')+'<button data-open="quick"><b>Quick view</b></button>';
 $('#list').innerHTML=D.projects.slice(0,3).map((p,i)=>work(p,!i)).join('')+folder(D.projects.slice(3));
 const roles=D.journey.filter(j=>j.points.length),school=D.journey.filter(j=>!j.points.length);
 $('#roles').innerHTML=roles.map(j=>xp(j,true)).join('');
@@ -58,7 +60,7 @@ document.addEventListener('click',async e=>{
 });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id))}),{rootMargin:'-45% 0px -50%'});
 $$('section').forEach(s=>io.observe(s));
-new IntersectionObserver(([e])=>$('nav').classList.toggle('hide',e.intersectionRatio>.5),{threshold:[0,.5,.6]}).observe($('#cover'));
+if(!window.openBook)new IntersectionObserver(([e])=>$('nav').classList.toggle('hide',e.intersectionRatio>.5),{threshold:[0,.5,.6]}).observe($('#cover'));
 /* shared links open straight away; a second visit skips the cover */
 const h=location.hash.slice(1);
 if(view(h)){history.replaceState({v:h,d:0},'');render()}
