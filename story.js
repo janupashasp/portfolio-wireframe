@@ -12,12 +12,10 @@ const xp=(j,full)=>{const school=!j.points.length,title=school?j.org:j.role,sub=
 $('#isles').innerHTML=[['projects','Work','The workshop','workshop'],['journey','Experience','The castle','castle'],['education','Education','The school','school'],['trophies','Awards','The tower','tower'],['contact','Contact','The village below','land']].map(([k,t,sub,art])=>`<a class="isle ${art}" href="#${k}" data-go="${k}">${pic(art)}<span class="sign"><b>${t}</b><small>${sub}</small></span></a>`).join('');
 $('#list').innerHTML=D.projects.filter(p=>BIG.includes(p.id)).map(card).join('');
 $('#small').innerHTML=D.projects.filter(p=>!BIG.includes(p.id)).map(project).join('');
-const roles=D.journey.filter(j=>j.points.length),school=D.journey.filter(j=>!j.points.length),now=roles.filter(j=>j.when.endsWith('now')),before=roles.filter(j=>!j.when.endsWith('now'));
-$('#nowT').textContent=`Now (${now.length})`;$('#now').innerHTML=now.map(j=>xp(j,true)).join('');
-$('#beforeT').textContent=`Before (${before.length})`;$('#before').innerHTML=before.map(j=>xp(j,true)).join('');
-$('#years').innerHTML=[2022,2023,2024,2025,2026].map(y=>{const n=roles.filter(j=>+j.when.match(/\d{4}/)[0]===y).length;return `<div>${n}<i style="height:${n*26}px"></i>${y}</div>`}).join('');
+const roles=D.journey.filter(j=>j.points.length),school=D.journey.filter(j=>!j.points.length);
+$('#roles').innerHTML=roles.map(j=>xp(j,true)).join('');
 $('#edu').innerHTML=school.map(j=>xp(j)).join('');
-$('#nums').innerHTML=[[D.medals.length,'awards'],[D.projects.length,'web projects'],[roles.length,'roles since 2022'],[now.length,'active organisations'],['3,000','votes on Malpres 2026']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
+$('#nums').innerHTML=[[D.medals.length,'awards'],[D.projects.length,'web projects'],[roles.length,'roles since 2022'],[roles.filter(j=>j.when.endsWith('now')).length,'active organisations'],['3,000','votes on Malpres 2026']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('');
 $('#tools').innerHTML=['HTML','CSS','JavaScript','TypeScript','React','Next.js','Tailwind','C++','Java','Figma','GitHub','Spreadsheets'].map(t=>`<li>${t}</li>`).join('');
 $('#medals').innerHTML=D.medals.map((m,i)=>row(`data-open="trophy/${i}"`,m.name,`${m.rank}, ${m.year}`,m.img)).join('');
 $('#reach').innerHTML=reach;

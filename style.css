@@ -3,7 +3,7 @@
 body{font:16px/1.55 "Avenir Next",system-ui,sans-serif;color:var(--ink);background:#2c3a63;padding-bottom:calc(64px + env(safe-area-inset-bottom));overflow-x:hidden}
 img{max-width:100%;display:block}
 h2,h3,b{line-height:1.2}h2{font:900 26px/1.15 var(--head)}h3{font-size:19px;margin:22px 0 10px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 18px;border:0;border-radius:4px;background:var(--paper);color:var(--ink);font:700 16px "Avenir Next",system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 0 0 2px var(--ink),0 6px 12px #0003}
 .btn.main{background:var(--acc);color:#fff;box-shadow:0 6px 14px #0004}
 .stack{display:grid;gap:12px}
@@ -54,8 +54,6 @@ h1{display:grid;justify-items:center;gap:1.4cqw}h1 span{display:flex;gap:1cqw}
 .soon{display:grid;place-items:center;border:2px dashed #999;font-size:12px;color:var(--soft)}
 .row b{display:block}.row small{color:var(--soft);font-size:14px}.row::after{content:"→";margin-left:auto;color:var(--acc);font-size:20px}
 /* experience and education */
-.years{display:flex;align-items:flex-end;gap:8px;background:var(--paper);padding:14px 12px 10px;box-shadow:0 6px 12px #0002;text-align:center;font-size:13px}
-.years div{flex:1}.years i{display:block;background:var(--acc);border-radius:3px 3px 0 0;margin-top:2px}
 .xp{position:relative;display:grid;grid-template-columns:48px 1fr;gap:12px;background:var(--paper);padding:16px 14px;box-shadow:0 6px 12px #0002}
 .xp+.xp{margin-top:14px}
 .xp+.xp::before{content:"";position:absolute;left:37px;top:-14px;height:14px;border-left:3px solid var(--ink)}
@@ -65,11 +63,9 @@ span.mark{display:grid;place-items:center;font:900 14px var(--head)}
 .xp h4{font-size:18px;line-height:1.25}.org{font-weight:600}.when{font-size:14px;color:var(--soft)}
 .xp ul{margin:8px 0 0 18px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:#dfeadf}
-#journey h3{display:inline-block;background:var(--paper);padding:4px 12px;margin-top:24px}
 .snaps{display:flex;gap:10px;margin-top:14px}
 .snaps img{width:calc(50% - 5px);aspect-ratio:4/3;object-fit:cover;background:#fff;padding:5px 5px 16px;box-shadow:0 5px 12px #0004;transform:rotate(-2deg)}
 .snaps img+img{transform:rotate(2.5deg)}
-details{margin-top:10px}summary{list-style:none}summary::-webkit-details-marker{display:none}details[open] summary{margin-bottom:16px}
 /* numbers, tools */
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nums div{background:var(--paper);padding:14px;box-shadow:0 6px 12px #0002}.nums b{display:block;font:900 34px/1.1 var(--head);color:var(--acc)}
 #nums div:last-child:nth-child(odd){grid-column:1/-1}
@@ -111,7 +107,6 @@ dialog::backdrop{background:#000a}
  #list{grid-template-columns:1fr 1fr}
  #small,#medals{grid-template-columns:1fr 1fr}
  #journey>*,#edu{max-width:720px;margin-left:auto;margin-right:auto}
- #journey h3{display:table}
  .nums{grid-template-columns:repeat(5,1fr)}#nums div:last-child:nth-child(odd){grid-column:auto}
  .letter{margin:-60px auto 0}
  .head img{width:120px}
