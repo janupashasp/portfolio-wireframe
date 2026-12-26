@@ -1,0 +1,6 @@
+/* stick: cards are taped on as you reach them. Every selector starts with "main " or ".fx-". */
+/* set by stick.js, only on cards that are still below the screen; the copy inside the book never matches */
+main .fx-wait{opacity:0}
+/* a card hangs from its tape */
+main .card{transform-origin:50% 0}main .row{transform-origin:0 0}
+@media print{main .fx-wait{opacity:1}}

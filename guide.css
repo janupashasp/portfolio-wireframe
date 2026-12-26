@@ -1,0 +1,24 @@
+/* guide: the winged book shows where you are; collected pages. Every selector starts with "main " or ".fx-". */
+.fx-guide{display:none}
+.fx-count{padding:0 8px;background:url(assets/tag.webp) center/100% 100%;color:var(--ink);font:600 18px/20px Caveat,cursive;white-space:nowrap}
+.fx-page{position:fixed;z-index:4;width:40px;height:auto;pointer-events:none}
+.fx-line{position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#e9ac35,#ffd56e);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+/* the book slot in the menu, phone and tablet */
+.fx-home.home{flex-direction:column;gap:0;padding:0}
+.fx-home.home img{height:32px}
+@media(min-width:800px){.fx-line{top:auto;bottom:0}.fx-home.home{padding-bottom:4px}.fx-home.home img{height:26px}}
+@media(min-width:1024px){
+ .fx-line{display:none}
+ /* 1024px leaves 62px beside the cards, 53px with a classic scrollbar */
+ .fx-guide{position:fixed;z-index:2;top:90px;right:clamp(1px,calc((100vw - 1022px)/2),24px);width:52px;display:grid;justify-items:center;gap:2px;border:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;will-change:transform}
+ .fx-guide.on{opacity:1;visibility:visible}
+ .fx-guide.gone:not(:focus-visible){opacity:0;visibility:hidden}
+ .fx-wings{display:grid;filter:drop-shadow(1px 4px 4px #0004);transition:translate .18s ease-out}
+ .fx-wings img{grid-area:1/1;width:52px;height:48px}
+ .fx-wings img+img{visibility:hidden}
+ .fx-guide:hover .fx-wings{translate:0 -3px}
+ .fx-guide.fly img{animation:fx-flap .28s steps(1) infinite}
+ .fx-guide.fly img+img{animation-delay:-.14s}
+}
+@keyframes fx-flap{0%{visibility:visible}50%,100%{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.fx-guide,.fx-wings{transition:none}}

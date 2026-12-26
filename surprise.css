@@ -1,0 +1,7 @@
+/* surprise: tap an illustration title. Every selector starts with "main " or ".fx-". */
+/* .fx-tap-pop is a layer as wide as the screen, right after the picture, so title, buttons and cards stay on top of the flying pieces */
+main .fx-tap-pop{position:absolute;inset:0 calc(50% - 50vw);overflow-x:clip;overflow-y:visible;pointer-events:none}
+main .fx-tap-pop img{position:absolute;left:0;top:0;max-width:none;height:auto;filter:drop-shadow(1px 3px 3px #0004);will-change:transform}
+main .head p{position:relative}
+main .fx-tap:disabled{cursor:auto}
+@media(hover:hover){main .fx-tap{transition:translate .18s ease-out}main .fx-tap:enabled:hover{translate:0 -4px}}

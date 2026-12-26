@@ -1,0 +1,3 @@
+/* sky: morning to night. The colours (--bg, --bg2) and the shared background rule are in style.css; html.no-sky turns the gradients off. */
+/* the torn strip between scenes has straight-cut ends inside its picture: a slightly wider picture pushes them off the screen */
+main section:not(.first)::before,.mock section:not(.first)::before{background-size:102% 100%}

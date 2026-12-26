@@ -2,10 +2,16 @@
 <meta name="robots" content="noindex">
 <title>Janu Pasha, front-end developer</title>
 <link rel="preload" as="image" href="assets/cover-book.webp">
-<link rel="stylesheet" href="style.css?v=7009a8eb">
+<link rel="stylesheet" href="style.css?v=bf1a1800">
+<!-- extras: each one can be switched off with ?off=stick,guide,... -->
+<link rel="stylesheet" href="stick.css?v=cc73b147">
+<link rel="stylesheet" href="guide.css?v=1192c31a">
+<link rel="stylesheet" href="sky.css?v=b1816dbd">
+<link rel="stylesheet" href="surprise.css?v=27d20af4">
+<link rel="stylesheet" href="ending.css?v=f831b7b5">
 <div class="intro">
 <section class="cover" id="cover">
- <div class="shelf"><div class="book">
+ <div class="mid"><div class="shelf"><div class="book">
   <div class="base"></div><div class="sheet"></div>
   <div class="plate" aria-hidden="true"><div class="world" inert></div></div>
   <div class="lid"><div class="inner"></div><div class="front"><div class="face">
@@ -14,25 +20,40 @@
    <p><b>Front-end developer</b><br>CS '25 @ UGM</p>
   </div></div></div>
  </div></div>
- <div class="side">
-  <p class="note">I build responsive websites for student events and organisations in Yogyakarta.</p>
+ <div class="doors"><button class="btn main" data-go="projects">Open the book</button><button class="btn" data-open="quick">Quick view</button></div></div>
+ <div class="left">
+  <p class="tag">I build simple, functional websites, and lead the team from task split to deploy.</p>
+  <div class="prints" id="prints"></div>
+ </div>
+ <div class="right">
   <div class="chart" id="places" role="navigation" aria-label="Places on the map"></div>
-  <div class="doors"><button class="btn main" data-go="projects">Open the book</button><button class="btn" data-open="quick">Quick view</button><button class="btn" data-open="cv">CV</button></div>
+  <div class="links"><span data-links></span><span data-cv></span></div>
  </div>
 </section>
 </div>
 <main>
-<section id="projects" class="first"><header class="head"><img src="assets/workshop.webp" alt=""><h2>Selected work</h2><button class="btn all" data-open="all">View all projects →</button></header><div id="list" class="list"></div></section>
-<section id="journey"><header class="head"><img src="assets/castle.webp" alt=""><h2>Experience</h2><p>Based in Yogyakarta</p></header><div id="roles"></div></section>
-<section id="education"><header class="head"><img src="assets/school.webp" alt=""><h2>Education</h2></header><div id="edu"></div></section>
-<section id="trophies"><header class="head"><img src="assets/tower.webp" alt=""><h2>In numbers</h2></header><div class="nums" id="nums"></div><h3>Awards</h3><div class="stack" id="medals"></div></section>
-<section id="toolkit"><header class="head"><h2>Toolkit</h2></header><ul class="tools" id="tools"></ul></section>
-<section id="contact"><img class="village" src="assets/land.webp" alt="" loading="lazy"><div class="letter"><h2>Say hello.</h2><p>Have a website to build, or a team that needs a front-end developer? Write to me.</p><br><div class="stack" id="reach"></div><br></div><img class="closed" src="assets/cover-book.webp" alt="" loading="lazy"><p class="end">The book closes here.</p><button class="btn again" data-open="quick">Quick view</button><button class="btn again" data-go="cover" id="replay">Replay the story</button></section>
+<section id="projects" class="first s-work"><header class="head"><button class="art" type="button" aria-label="Workshop, tap to play"><img src="assets/workshop.webp" alt="" width="331" height="453"></button><h2>Selected work</h2><div class="acts"><button class="btn" data-open="all">View all projects →</button><button class="btn q" data-open="quick">Quick view</button></div></header><div id="list" class="list"></div>
+<div id="toolkit" class="kit card"><i class="tape" aria-hidden="true"></i><h3>Built with</h3><ul class="tools" id="tools"></ul></div></section>
+<section id="journey" class="s-xp"><header class="head"><button class="art" type="button" aria-label="Castle, tap to play"><img src="assets/castle.webp" alt="" width="325" height="466"></button><h2>Experience</h2><p>Based in Yogyakarta</p></header><div id="roles" class="route"></div></section>
+<section id="education" class="s-edu"><header class="head"><button class="art" type="button" aria-label="School, tap to play"><img src="assets/school.webp" alt="" width="319" height="446"></button><h2>Education</h2></header><div id="edu" class="route"></div></section>
+<section id="trophies" class="s-award"><header class="head"><button class="art" type="button" aria-label="Tower, tap to play"><img src="assets/tower.webp" alt="" width="287" height="460"></button><h2>Awards</h2></header><div class="stack medals" id="medals"></div><div class="nums card"><i class="tape" aria-hidden="true"></i><h3>In numbers</h3></div></section>
+<section id="contact" class="s-hello"><div class="finish" id="finish"><img class="closed" src="assets/cover-book.webp" alt="" width="679" height="1090" loading="lazy"><p class="end">The book closes here.</p>
+<div class="hello"><header class="head"><button class="art" type="button" aria-label="Village, tap to play"><img src="assets/land.webp" alt="" width="1348" height="516" loading="lazy"></button><h2>Say hello.</h2></header>
+<div class="letter card"><i class="tape" aria-hidden="true"></i><p>Have a website to build, or a team that needs a front-end developer? Write to me.</p><div class="stack" id="reach"></div></div></div>
+<div class="again"><button class="btn" data-open="quick">Quick view</button><button class="btn" data-go="cover" id="replay">Replay the story</button></div></div></section>
 </main>
 <nav id="bar" aria-label="Sections"></nav>
-<dialog id="dlg" aria-label="Details"><div id="body"></div><button class="btn main close" id="close">Close</button></dialog>
+<p id="toast" role="status"></p>
+<dialog id="dlg" aria-label="Details"><button class="close" id="close" aria-label="Close"><span aria-hidden="true">×</span><b aria-hidden="true">Close</b></button><div id="body"></div></dialog>
 <script src="assets/gsap.min.js?v=ff86cb55"></script>
 <script src="assets/ScrollTrigger.min.js?v=2e3b8c36"></script>
-<script src="open.js?v=3961f385"></script>
+<script src="assets/Draggable.min.js?v=6b148a5b"></script>
+<script src="assets/InertiaPlugin.min.js?v=efba77fc"></script>
+<script src="open.js?v=408804a8"></script>
 <script src="data.js?v=2f9c92e5"></script>
-<script src="story.js?v=95694e37"></script>
+<script src="story.js?v=58b99926"></script>
+<script src="play.js?v=cfa3cb82"></script>
+<script src="stick.js?v=3141f94d"></script>
+<script src="guide.js?v=29581e85"></script>
+<script src="surprise.js?v=1f3bd439"></script>
+<script src="ending.js?v=ac2135ff"></script>
