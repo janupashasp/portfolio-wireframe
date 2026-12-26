@@ -1,0 +1,20 @@
+/* ending: the scroll turns the last page back into the book and closes it. Every selector starts with ".fx-end" (set on #finish by ending.js). */
+/* the desk lies over the last screen of Contact and stays invisible until that screen has been reached */
+.fx-end{position:relative;z-index:1;height:calc(100lvh + 80svh);margin-top:-100lvh;pointer-events:none}
+.fx-end .desk{position:sticky;top:0;height:100lvh;padding-bottom:calc(76px + env(safe-area-inset-bottom) + 100lvh - 100svh);overflow:clip;visibility:hidden}
+.fx-end .env,.fx-end .btn{pointer-events:auto}
+.fx-end .back{z-index:1}.fx-end .env{z-index:2}
+/* the open book, the cover's parts mirrored: paper, page, and the back board hinged on the right */
+.fx-end-sheet{position:absolute;inset:1.2% 7.5% 17.6% 6.6%;background:linear-gradient(270deg,#b99f73,#efe2c4 9%,#f7eedb 40%,#efe2c4)}
+.fx-end-page{position:absolute;inset:3.4% 12.5% 19.6% 10%}
+.fx-end-view{position:absolute;left:0;top:0;overflow:hidden;transform-origin:0 0}
+.fx-end-view .mock{top:auto;bottom:0}
+.fx-end-view .mock section::after{left:-100vw;right:-100vw}
+/* a phone's page is wider than its screen: carry the torn strip on to both edges */
+.fx-end-view .mock section:not(.first)::before{width:200vw;background-size:102vw 100%;background-repeat:repeat-x}
+.fx-end-lid,.fx-end-out,.fx-end-in{position:absolute;inset:0}
+.fx-end-lid{transform-origin:93.5% 50%}
+.fx-end-out{visibility:hidden}
+.fx-end-out::before{content:"";position:absolute;inset:0;transform:scaleX(-1);clip-path:inset(0 5.6% 16.8% 6%);background:url(assets/cover-book.webp) center/100% 100%}
+.fx-end-in{inset:0 6% 16.8% 5.6%;background:linear-gradient(90deg,#e6d6b3,#f3e8cf 60%,#b99f73);border:1.6cqw solid #175a48}
+@media(min-width:800px){.fx-end{height:calc(100lvh + 110svh)}.fx-end .desk{padding-bottom:20px}}

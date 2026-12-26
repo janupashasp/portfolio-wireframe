@@ -1,0 +1,46 @@
+/* index.html only: how Work, Experience, Education, Awards and Contact are laid out on the page */
+/* work */
+.work-list{display:grid;gap:36px}
+.job{display:grid;grid-template-columns:124px minmax(0,1fr);gap:0 18px;align-items:start}
+.job>.photo{padding:6px}.job .photo img{aspect-ratio:4/3;object-fit:cover;object-position:top}
+.job.feat{grid-template-columns:1fr;gap:18px}.job.feat>.photo{padding:8px}.job.feat .photo img{aspect-ratio:900/563}
+.job.feat h3{font:900 26px/1.15 var(--head)}
+.job p{margin-top:6px}.job .stat{color:var(--soft)}.job .stat b{font:900 26px/1.1 var(--head);color:var(--acc)}
+.job:not(.feat) .stat b{font-size:20px}
+.read{min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 16px var(--body);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.read::after{content:" →"}
+.kit{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}.kit h3{margin-bottom:8px}
+.kit .tools{gap:4px 0}.kit .tools li{padding:0;background:none;box-shadow:none;font-size:16px;font-weight:500}.kit .tools li:not(:last-child)::after{content:"·";margin:0 10px;color:var(--acc);font-weight:900}
+/* experience */
+.entry .snap{display:grid;grid-template-columns:repeat(2,minmax(0,170px));gap:14px;margin-top:16px}
+.entry .snap .photo{padding:6px}.snap .photo:first-child{rotate:-1.5deg}.snap .photo+.photo{rotate:1.5deg}
+.entry .snap img{aspect-ratio:4/3;object-fit:cover}
+.entry .logo{display:none}
+/* awards: certificates pinned side by side */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+.cert img{aspect-ratio:1100/770;object-fit:cover}
+.cert b,.cert small{display:block}.cert b{margin-top:9px;font-size:15px}.cert small{padding-bottom:2px;font-size:14px;color:var(--soft)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--soft)}
+.nums b{display:block;font:900 34px/1.1 var(--head);color:var(--acc)}
+/* contact: the last page, printed in night blue */
+.s-hello{--bg:#2f3a62;--bg2:#1d2747}
+main .s-hello::after,.mock .s-hello::after{background:linear-gradient(90deg,#0006,#0002 14px,#0000 60px),linear-gradient(var(--bg),var(--bg2))}
+.s-hello .head{margin-bottom:20px}.s-hello .head h2{color:var(--cream)}.s-hello .head h2::after{background:#e9ac35}
+.hello .ask{padding:0;max-width:34ch;font-size:20px;line-height:1.5;color:var(--cream)}
+/* the turning page */
+#leaf{position:fixed;inset:0;z-index:2;overflow:hidden;visibility:hidden;background:var(--page);transform-origin:0 50%;box-shadow:8px 0 30px #0006}
+#leaf i{position:absolute;inset:0;background:linear-gradient(90deg,#2a1a05,#2a1a0566);opacity:0}
+@media(max-width:799px){.s-hello .head h2::after{margin-inline:auto}.s-hello .head{text-align:center}.hello .ask{text-align:center}}
+@media(min-width:800px){
+ .work-list{grid-template-columns:1fr 1fr;gap:56px 48px}
+ .job{grid-template-columns:1fr;gap:18px}.job>.photo{padding:8px}.job .photo img{aspect-ratio:900/563}
+ .job.feat{grid-column:1/-1;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}.job.feat h3{font-size:34px}.job.feat .stat b{font-size:44px}
+ .journal{gap:56px}.s-xp .entry{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center;padding-left:44px}
+ .entry .snap{grid-template-columns:1fr 1fr;margin:0}.entry .logo{display:block;justify-self:center;width:120px;height:120px;object-fit:contain;mix-blend-mode:multiply}
+ .wall{grid-template-columns:repeat(4,1fr);gap:28px 22px}
+ .nums{grid-template-columns:repeat(4,1fr)}
+ .s-hello .head{width:100%;max-width:814px;margin-inline:auto}.s-hello .head h2{font-size:64px}
+ .hello .ask{font-size:22px}.hello{gap:22px 64px}.hello>.ask,.hello>.direct{justify-self:start}.direct{justify-items:start}
+}
+/* one photo per role is enough on a phone */
+@media(max-width:799px){.entry .snap{grid-template-columns:minmax(0,260px)}.entry .snap .photo+.photo{display:none}}

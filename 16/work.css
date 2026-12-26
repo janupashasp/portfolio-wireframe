@@ -1,0 +1,71 @@
+/* work.html only; shared looks are in style.css and paper.css */
+.sub .head p{max-width:none}
+@media(max-width:799px){.sub .s-page{padding-top:28px}}
+/* the filter: index tabs standing on a ruled line */
+.index{margin-bottom:32px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:3px solid var(--acc)}
+.tabs button{position:relative;z-index:0;flex:1 0 auto;min-height:46px;padding:8px 20px;border:0;background:none;color:var(--ink);font:700 15px/1.2 var(--body);cursor:pointer}
+.tabs button::before,.tabs button::after{content:"";position:absolute;z-index:-1;inset:3px 0 0;background:#a88c5c;clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 100%,0 100%)}
+.tabs button::after{inset:4px 1.5px 0;background:#e2d0a4}
+.tabs button:hover::after{background:#ecdeb9}
+.tabs [aria-pressed=true]{color:#fff}
+.tabs [aria-pressed=true]::before,.tabs [aria-pressed=true]::after,.tabs [aria-pressed=true]:hover::after{background:var(--acc)}
+.tabs button:focus-visible{z-index:1;outline-offset:1px}
+.count{margin-top:10px;color:var(--soft);font-size:15px}
+/* the first project of the group */
+.feat{display:grid;gap:22px}
+.photo{position:relative;width:100%}
+.feat .photo{align-self:start}
+.feat h2{margin:4px 0 10px;font-size:clamp(26px,3.4vw,36px)}
+.stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin-top:16px;font-weight:600}
+.stat b{font:900 40px/1.1 var(--head);color:var(--acc)}
+.feat dl{display:flex;flex-wrap:wrap;gap:10px 32px;margin-top:16px}
+.feat dt{font-size:14px;color:var(--soft)}.feat dd{font-weight:700}
+.feat .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.feat .btn{flex:1 1 0;width:auto}
+/* the others. Phone: small picture beside the name, so the list can be scanned */
+.items{margin-top:36px}
+.item{display:grid;grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto 1fr;gap:2px 16px;padding:24px 0 12px;border-top:1px solid var(--line)}
+.item .photo,.item .note{grid-row:span 2;align-self:start}
+.item .photo{padding:5px}
+.item h3{font-size:19px}
+.item .text{grid-column:1/-1;margin-top:10px;max-width:60ch}
+.item .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--acc);font:700 16px var(--body);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+/* no picture yet: a working note on ruled paper, taped in the same place */
+.note{position:relative;display:grid;place-content:center;padding:14px 10px 8px;aspect-ratio:16/11;background:repeating-linear-gradient(#0000 0 25px,#175a4826 25px 26px),#fffdf7;box-shadow:0 0 0 1px #0000000f,0 1px 2px #0003,0 8px 14px -4px #3a240f4d;font:600 22px/26px Caveat,cursive}
+.note b{font-size:24px;line-height:26px;color:var(--acc);text-align:center}
+.note ul{display:none}
+.item .tape{top:-11px;width:54px;height:21px;margin-left:-27px}
+.closing{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.closing p{font:900 22px/1.2 var(--head)}
+.closing .btn{width:auto;padding:10px 32px}
+@media(min-width:600px){
+ .tabs button{flex:none;padding:8px 26px}
+ .index{display:grid;grid-template-columns:1fr auto;border-bottom:3px solid var(--acc);align-items:end}.tabs{border:0}.count{margin:0 0 8px 16px}
+ .feat .btn{flex:none;min-width:168px}
+ .items{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;margin-top:52px}
+ .item{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding:0;border:0}
+ .item .photo,.item .note{grid-row:auto;margin-bottom:14px}
+ .item .photo{padding:8px}
+ .item .photo img{aspect-ratio:16/9;object-fit:cover;object-position:top}
+ .item h3{font-size:22px}
+ .item .text{margin-top:8px}
+ /* as tall as a 16:9 picture with its border; the words stand on the lines */
+ .note{aspect-ratio:auto;height:calc((100cqw - 16px)*9/16 + 16px);min-height:200px;place-content:start;padding:32px 32px 0;font-size:26px;line-height:32px;background-image:repeating-linear-gradient(#0000 0 31px,#175a4833 31px 32px);background-position:0 -6px}
+ .note b{font-size:36px;line-height:32px;margin-bottom:32px;text-align:left}.note ul{display:block;list-style:none}
+ .items>.item{container-type:inline-size}
+ .item .tape{top:-15px;width:78px;height:30px;margin-left:-39px}
+ /* one left over: across both columns instead of half a row */
+ .item:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:40px}
+ .item:last-child:nth-child(odd)>:first-child{grid-row:1/5;margin:0}
+ .item:last-child:nth-child(odd)>:not(:first-child){grid-column:2}
+ .item:last-child:nth-child(odd) .note{height:calc((50cqw - 36px)*9/16 + 16px)}
+ .item:last-child:nth-child(odd) .acts{align-content:start}
+ .closing{margin-top:52px;padding-top:32px}
+}
+@media(min-width:900px){
+ .feat{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center}.feat .photo{align-self:center}
+}
+@media(prefers-reduced-motion:reduce){button.photo{transition:none}}

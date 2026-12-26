@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Janu Pasha, front-end developer</title>
+<link rel="preload" as="image" href="assets/cover-book.webp">
+<link rel="stylesheet" href="style.css?v=6d6a5991">
+<!-- extras: each one can be switched off with ?off=stick,guide,... -->
+<link rel="stylesheet" href="paper.css?v=583832dd">
+<link rel="stylesheet" href="landing.css?v=df51b252">
+<link rel="stylesheet" href="guide.css?v=f44e844b">
+<link rel="stylesheet" href="ending.css?v=8dbcd42e">
+<div class="intro">
+<section class="cover" id="cover">
+ <div class="mid"><div class="shelf"><div class="book">
+  <div class="base"></div><div class="sheet"></div>
+  <div class="plate" aria-hidden="true"><div class="world" inert></div></div>
+  <div class="lid"><div class="inner"></div><div class="front"><div class="face">
+   <img class="art" src="assets/me.webp" alt="Janu Pasha">
+   <h1 aria-label="Janu Pasha"><span aria-hidden="true"><i class="l k1" style="--r:-4deg">J</i><i class="l k2" style="--r:3deg">A</i><i class="l k3" style="--r:-2deg">N</i><i class="l k1" style="--r:4deg">U</i></span><span aria-hidden="true"><i class="l k2" style="--r:-4deg">P</i><i class="l k3" style="--r:3deg">A</i><i class="l k1" style="--r:-2deg">S</i><i class="l k4" style="--r:4deg">H</i><i class="l k2" style="--r:-3deg">A</i></span></h1>
+   <p><b>Front-end developer</b><br>CS '25 @ UGM</p>
+  </div></div></div>
+ </div></div>
+ <div class="doors"><button class="btn main" data-go="projects">Open the book</button><button class="btn" data-open="quick">Quick view</button></div></div>
+ <div class="left">
+  <p class="tag">I build simple, functional websites, and lead the team from task split to deploy.</p>
+  <div class="prints" id="prints"></div>
+ </div>
+ <div class="right">
+  <div class="chart" id="places" role="navigation" aria-label="Places on the map"></div>
+  <div class="links"><span data-links></span><span data-cv></span></div>
+ </div>
+</section>
+</div>
+<main>
+<section id="projects" class="first s-work"><header class="head"><h2>Selected work</h2><p>Websites I built for campus events and communities.</p></header>
+<div id="list" class="work-list"></div>
+<a class="btn more" href="work.html" id="allwork"></a>
+<div id="toolkit" class="kit"><h3>Built with</h3><ul class="tools" id="tools"></ul></div></section>
+<section id="journey" class="s-xp"><header class="head"><h2>Experience</h2><p>What I am part of right now.</p></header><div id="roles" class="journal"></div>
+<a class="btn more" href="experience.html" id="allroles"></a></section>
+<section id="education" class="s-edu"><header class="head"><h2>Education</h2></header><div id="edu" class="idcards"></div></section>
+<section id="trophies" class="s-award"><header class="head"><h2>Awards</h2><p>Tap a certificate to see it up close.</p></header><div class="wall" id="medals"></div><div class="nums"><h3 class="sr">In numbers</h3></div></section>
+<section id="contact" class="s-hello"><header class="head"><h2>Say hello.</h2></header>
+<div class="hello"><p class="ask">Have a website to build, or a team that needs a front-end developer? Write to me.</p>
+<button class="env" data-open="letter"><img src="assets/envelope.webp" alt="" width="720" height="497"><b>Write to me</b></button>
+<div class="direct"><a class="mail" id="mail"></a><div class="stamps" id="social"></div></div></div></section>
+</main>
+<!-- the desk after the story. ending.js puts the last page and the back board into .back and lets the scroll close it -->
+<footer id="finish"><div class="desk"><div class="back"></div>
+<button class="env" data-open="letter"><img src="assets/envelope.webp" alt="" width="720" height="497"><b>Write to me</b></button>
+<div class="again"><p class="end" hidden></p><button class="btn" data-open="quick">Quick view</button><button class="btn" data-go="cover" id="replay">Replay the story</button></div></div></footer>
+<nav id="bar" aria-label="Sections"></nav>
+<p id="toast" role="status"></p>
+<dialog id="dlg" aria-label="Details"><button class="close" id="close" aria-label="Close"><span aria-hidden="true">×</span><b aria-hidden="true">Close</b></button><div id="body"></div></dialog>
+<script src="assets/gsap.min.js?v=ff86cb55"></script>
+<script src="assets/ScrollTrigger.min.js?v=2e3b8c36"></script>
+<script src="assets/Draggable.min.js?v=6b148a5b"></script>
+<script src="assets/InertiaPlugin.min.js?v=efba77fc"></script>
+<script src="data.js?v=2f9c92e5"></script>
+<script src="shared.js?v=7d60c7b9"></script>
+<script src="open.js?v=42d0b84e"></script>
+<script src="story.js?v=5cf1c2aa"></script>
+<script src="play.js?v=cfa3cb82"></script>
+<script src="guide.js?v=3079279c"></script>
+<script src="reveal.js?v=0c0ad3c0"></script>
+<script src="ending.js?v=b49c7c7c"></script>
