@@ -7,7 +7,8 @@
    light(id)     marks a section in the menu
    toMap()       in story.js: closes a dialog, goes to the cover, focuses the first map link
    events on window: scene:arrive {detail: section id} when a ride or flip lands (not when the visitor interrupts it),
-                     pages:change {detail: {seen,total}} from guide.js, book:closed from ending.js
+                     pages:change {detail: {seen,total}} from guide.js
+   copyOf(section)  a still copy of a section without ids, for a page inside a book
    sections are cloned into the book, so feature CSS starts with "main " */
 window.fxOff=n=>(new URLSearchParams(location.search).get('off')||'').split(',').includes(n);
 window.still=matchMedia('(prefers-reduced-motion: reduce)').matches||!window.gsap;
@@ -15,6 +16,10 @@ window.pastCover=()=>scrollY>=document.querySelector('.cover').offsetHeight/2;
 window.busy=()=>false;
 window.store=(k,v)=>{try{return v===undefined?sessionStorage.getItem(k):v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch{return null}};
 window.light=id=>document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===id));
+window.copyOf=s=>{
+  const c=s.cloneNode(true);[c,...c.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));
+  c.querySelectorAll('img').forEach(i=>{i.loading='eager'});return c;
+};
 /* Book opening: scroll drives it, the button only scrolls for you. Reduced motion skips it. */
 (()=>{
 if(still)return;
@@ -26,13 +31,10 @@ const mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.
 /* the page inside the book is a still copy of the section you are heading to, so the zoom ends exactly on it */
 function paint(target){
   const m=document.createElement('div');m.className='mock';
-  for(let s=target,n=0;s&&n<3;s=s.nextElementSibling,n++){
-    const copy=s.cloneNode(true);
-    [copy,...copy.querySelectorAll('[id]')].forEach(e=>e.removeAttribute('id'));
-    copy.querySelectorAll('img').forEach(i=>{i.loading='eager'});
-    m.append(copy);
-  }
-  world.replaceChildren(m);world.style.background=getComputedStyle(target).getPropertyValue('--bg');
+  for(let s=target,n=0;s&&n<3;s=s.nextElementSibling,n++)m.append(copyOf(s));
+  const sky=getComputedStyle(target),bg=sky.getPropertyValue('--bg');
+  // nothing follows the last section, so the page simply stays night below it
+  world.replaceChildren(m);world.style.background=target.nextElementSibling?bg:`linear-gradient(${bg},${sky.getPropertyValue('--bg2')} ${target.offsetHeight}px)`;
   // the opening ends 2px before Work reaches the top, so its copy sits 2px lower too
   gsap.set(m,{top:target===work?2:0,width:cover.clientWidth,left:(parseFloat(world.style.width)-cover.clientWidth)/2});
 }

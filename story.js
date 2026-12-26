@@ -37,7 +37,7 @@ $('#edu').innerHTML=school.map(j=>xp(j)).join('');
 $('.nums').insertAdjacentHTML('beforeend',[[D.medals.length,'awards'],[D.projects.length,'web projects'],[roles.length,'roles since 2022'],[roles.filter(j=>j.when.endsWith('now')).length,'active organisations'],['3,000','votes on Malpres 2026']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join(''));
 $('#tools').innerHTML=['HTML','CSS','JavaScript','TypeScript','React','Next.js','Tailwind','C++','Java','Figma','GitHub','Spreadsheets'].map(t=>`<li>${t}</li>`).join('');
 $('#medals').innerHTML=D.medals.map((m,i)=>row(`data-open="trophy/${i}"`,m.name,`${m.rank}, ${m.year}`,m.img)).join('');
-$('#reach').innerHTML=reach;$('[data-links]').outerHTML=links;$('#prints').innerHTML=D.projects.slice(0,4).map(print).join('')+'<p class="hint" aria-hidden="true">psst, you can<br>drag these!</p>';$('[data-cv]').outerHTML=cv;
+$('#mail').href='mailto:'+MAIL;$('#mail').textContent=MAIL;$('#social').innerHTML=links;$('[data-links]').outerHTML=links;$('#prints').innerHTML=D.projects.slice(0,4).map(print).join('')+'<p class="hint" aria-hidden="true">psst, you can<br>drag these!</p>';$('[data-cv]').outerHTML=cv;
 
 /* one dialog, driven by history so the phone's Back button closes it */
 const dlg=$('#dlg'),HOME=location.pathname+location.search;
@@ -49,6 +49,7 @@ function view(v){
 <div class="qv-cols"><div><h3>Doing now</h3><ul>${roles.filter(j=>j.when.endsWith('now')).map(j=>`<li><b>${j.org}</b> ${j.role}</li>`).join('')}</ul></div><div><h3>Builds with</h3><p class="tags">${['HTML','CSS','JavaScript','TypeScript','React','Next.js','Tailwind','Figma'].map(t=>`<span>${t}</span>`).join('')}</p></div></div>
 <div class="qv-act"><a class="btn main" href="mailto:${MAIL}">Email me</a><button class="btn" data-open="cv">Read CV</button><button class="btn" data-open="all">All projects</button><div class="stamps">${links}</div></div>
 </div>`;
+  if(kind==='letter')return `<h2>Write to me</h2><p>Have a website to build, or a team that needs a front-end developer? Pick whichever is easiest for you.</p><div class="stack">${reach}</div>`;
   if(kind==='all')return `<h2>All projects</h2><div class="stack">${D.projects.map(project).join('')}</div>`;
   if(kind==='cv')return `<h2>CV</h2><p><b>Janu Pasha Shandy Putra</b>, Yogyakarta</p><div class="route">${D.journey.map(j=>xp(j)).join('')}</div><h3>Achievements</h3><ul>${D.medals.map(m=>`<li>${m.rank}, ${m.name} (${m.year})</li>`).join('')}</ul><div class="stack">${reach}</div>`;
   /* a project without a story in data.js simply shows less; add story:{'The problem':...} there and the parts appear */

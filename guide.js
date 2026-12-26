@@ -40,7 +40,7 @@ function collect(id){
 let here=null,since;
 function look(end){
   let id=null;
-  if(pastCover()){const y=innerHeight*.33;id=end?ids.at(-1):parts.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y})?.id||null}
+  if(pastCover()){const y=innerHeight*.33;id=end?ids.at(-1):parts.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y})?.id||(parts.at(-1).getBoundingClientRect().bottom<=y?ids.at(-1):null)}
   if(id===here)return;
   here=id;stay();
 }
@@ -49,15 +49,15 @@ function stay(){
   if(here&&!seen.includes(here))since=setTimeout(()=>{if(busy())stay();else if(pastCover())collect(here)},600);
 }
 
-let due=0,rest,shut=false;
+let due=0,rest;
 function draw(){
   due=0;
-  const start=parts[0].getBoundingClientRect().top+scrollY,max=document.documentElement.scrollHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-start)/Math.max(1,max-start)));
+  const start=parts[0].getBoundingClientRect().top+scrollY,max=document.documentElement.scrollHeight-innerHeight,end=finish.getBoundingClientRect().top,last=Math.min(max,end+scrollY),p=Math.min(1,Math.max(0,(scrollY-start)/Math.max(1,last-start)));
   line.style.transform=`scaleX(${p})`;
   book.style.transform=`translateY(${still?0:p*(innerHeight-180-book.offsetHeight)}px)`;
   book.classList.toggle('on',pastCover());
-  // the big book at the end has closed: one book on screen is enough
-  book.classList.toggle('gone',shut&&finish.getBoundingClientRect().top<innerHeight*.6);
+  // the story turns back into the big book on the desk: one book on screen is enough
+  book.classList.toggle('gone',end<(finish.matches('.fx-end')?0:innerHeight*.6));
   look(scrollY>=max-2);
 }
 const ask=()=>{due||=requestAnimationFrame(draw)};
@@ -67,7 +67,6 @@ addEventListener('scroll',()=>{
 },{passive:true});
 addEventListener('resize',ask);new ResizeObserver(ask).observe(q('main'));
 addEventListener('scene:arrive',()=>{stay();ask()});
-addEventListener('book:closed',()=>{shut=true;ask()});
 // ending.js loads later and needs the pages kept from before a reload
 addEventListener('DOMContentLoaded',tell);
 show();ask();

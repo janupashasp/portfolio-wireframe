@@ -1,7 +1,7 @@
 /* stick: cards are taped on as you reach them. Shared helpers and events are listed at the top of open.js. */
 (()=>{
 if(fxOff('stick')||still||!window.IntersectionObserver)return;
-const cards=[...document.querySelectorAll('main .card:not(.letter)')],waiting=new Set();
+const cards=[...document.querySelectorAll('main .card')],waiting=new Set();
 let armed=false,free=0,press=[];
 const tapes=c=>c.querySelectorAll(':scope>.tape');
 const show=c=>{waiting.delete(c);io.unobserve(c);c.classList.remove('fx-wait')};
